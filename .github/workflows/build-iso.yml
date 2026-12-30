@@ -30,7 +30,7 @@ jobs:
           df -h
 
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install Buildroot host dependencies
         run: |
@@ -41,7 +41,7 @@ jobs:
             rsync sed tar unzip wget xz-utils xorriso dosfstools mtools zstd
 
       - name: Cache Buildroot downloads
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: dl
           key: buildroot-dl-${{ github.event.inputs.buildroot_version || '2026.11' }}-${{ hashFiles('external/configs/**', 'external/package/**/*.mk') }}
@@ -50,7 +50,7 @@ jobs:
             buildroot-dl-
 
       - name: Cache Buildroot ccache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.buildroot-ccache
           key: buildroot-ccache-${{ github.event.inputs.buildroot_version || '2026.11' }}-${{ hashFiles('external/configs/**') }}
@@ -65,7 +65,7 @@ jobs:
           ./scripts/build.sh
 
       - name: Upload ISO artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: sara-os-x86_64-iso
           path: |
