@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+choice="$(printf "Lock Screen\nSuspend\nLog Out\nReboot\nShut Down\n" | fuzzel --dmenu --prompt="Power  " --lines=5 --width=26)"
+
+case "${choice}" in
+    "Lock Screen")
+        exec swaylock
+        ;;
+    "Suspend")
+        swaylock &
+        sleep 0.3
+        systemctl suspend
+        ;;
+    "Log Out")
+        labwc --exit
+        ;;
+    "Reboot")
+        systemctl reboot
+        ;;
+    "Shut Down")
+        systemctl poweroff
+        ;;
+    *)
+        exit 0
+        ;;
+esac

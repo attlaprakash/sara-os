@@ -1,0 +1,179 @@
+<?xml version="1.0"?>
+<labwc_config>
+  <core>
+    <gap>6</gap>
+    <decoration>server</decoration>
+    <adaptiveSync>no</adaptiveSync>
+    <allowTearing>no</allowTearing>
+  </core>
+
+  <!-- macOS Visual Style: Rounded corners, drop shadows, traffic lights on LEFT -->
+  <theme>
+    <name>Sara-macOS</name>
+    <cornerRadius>12</cornerRadius>
+    <keepBorder>yes</keepBorder>
+    <dropShadows>yes</dropShadows>
+    <titlebar>
+      <layout>close,iconify,max:</layout>
+      <showTitle>yes</showTitle>
+    </titlebar>
+    <font place="ActiveWindow">
+      <name>DejaVu Sans</name>
+      <size>10</size>
+      <weight>bold</weight>
+    </font>
+    <font place="InactiveWindow">
+      <name>DejaVu Sans</name>
+      <size>10</size>
+      <weight>normal</weight>
+    </font>
+    <font place="MenuItem">
+      <name>DejaVu Sans</name>
+      <size>10</size>
+    </font>
+  </theme>
+
+  <focus>
+    <followMouse>no</followMouse>
+    <raiseOnFocus>yes</raiseOnFocus>
+  </focus>
+
+  <placement>
+    <policy>cascade</policy>
+  </placement>
+
+  <resistance>
+    <screenEdgeStrength>20</screenEdgeStrength>
+    <windowEdgeStrength>15</windowEdgeStrength>
+  </resistance>
+
+  <windowSwitcher show="yes" preview="yes" outlines="yes">
+    <fields>
+      <field content="icon" width="6%"/>
+      <field content="type" width="22%"/>
+      <field content="title" width="72%"/>
+    </fields>
+  </windowSwitcher>
+
+  <libinput>
+    <device category="touchpad">
+      <naturalScroll>yes</naturalScroll>
+      <tap>yes</tap>
+      <dwt>yes</dwt>
+      <pointerSpeed>0.12</pointerSpeed>
+    </device>
+  </libinput>
+
+  <!-- Windows 11 Style Keybinds -->
+  <keyboard>
+    <default/>
+    <repeatRate>35</repeatRate>
+    <repeatDelay>300</repeatDelay>
+
+    <!-- Start / Spotlight Search -->
+    <keybind key="W-s">
+      <action name="Execute" command="fuzzel"/>
+    </keybind>
+    <keybind key="W-Space">
+      <action name="Execute" command="fuzzel"/>
+    </keybind>
+
+    <!-- Core Windows Shortcuts for Apps -->
+    <keybind key="W-e">
+      <action name="Execute" command="thunar"/>
+    </keybind>
+    <keybind key="W-b">
+      <action name="Execute" command="sara-browser"/>
+    </keybind>
+    <keybind key="W-S-b">
+      <action name="Execute" command="firefox"/>
+    </keybind>
+    <keybind key="W-t">
+      <action name="Execute" command="foot"/>
+    </keybind>
+    <keybind key="W-Return">
+      <action name="Execute" command="foot"/>
+    </keybind>
+    <keybind key="W-i">
+      <action name="Execute" command="sara-wifi"/>
+    </keybind>
+
+    <!-- Window Management (Windows 11 Snap + Alt+F4 + Win+D) -->
+    <keybind key="A-F4">
+      <action name="Close"/>
+    </keybind>
+    <keybind key="W-d">
+      <action name="ToggleShowDesktop"/>
+    </keybind>
+    <keybind key="W-Left">
+      <action name="SnapToEdge" direction="left"/>
+    </keybind>
+    <keybind key="W-Right">
+      <action name="SnapToEdge" direction="right"/>
+    </keybind>
+    <keybind key="W-Up">
+      <action name="Maximize"/>
+    </keybind>
+    <keybind key="W-Down">
+      <action name="Unmaximize"/>
+    </keybind>
+    <keybind key="W-m">
+      <action name="Iconify"/>
+    </keybind>
+    <keybind key="F11">
+      <action name="ToggleFullscreen"/>
+    </keybind>
+    <keybind key="A-Tab">
+      <action name="NextWindow"/>
+    </keybind>
+    <keybind key="A-S-Tab">
+      <action name="PreviousWindow"/>
+    </keybind>
+
+    <!-- System Utilities (Task Manager, Snipping Tool, Lock, Power) -->
+    <keybind key="C-S-Escape">
+      <action name="Execute" command="foot -T 'Activity Monitor' htop"/>
+    </keybind>
+    <keybind key="C-A-Delete">
+      <action name="Execute" command="sara-powermenu"/>
+    </keybind>
+    <keybind key="W-x">
+      <action name="Execute" command="sara-powermenu"/>
+    </keybind>
+    <keybind key="W-l">
+      <action name="Execute" command="swaylock"/>
+    </keybind>
+    <keybind key="W-S-s">
+      <action name="Execute" command="sara-screenshot region"/>
+    </keybind>
+    <keybind key="Print">
+      <action name="Execute" command="sara-screenshot full"/>
+    </keybind>
+    <keybind key="W-S-r">
+      <action name="Reconfigure"/>
+    </keybind>
+
+    <!-- Media / Volume Keys -->
+    <keybind key="XF86AudioRaiseVolume">
+      <action name="Execute" command="wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+"/>
+    </keybind>
+    <keybind key="XF86AudioLowerVolume">
+      <action name="Execute" command="wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"/>
+    </keybind>
+    <keybind key="XF86AudioMute">
+      <action name="Execute" command="wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"/>
+    </keybind>
+    <keybind key="XF86AudioMicMute">
+      <action name="Execute" command="wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"/>
+    </keybind>
+  </keyboard>
+
+  <mouse>
+    <default/>
+    <context name="Root">
+      <mousebind button="Right" action="Press">
+        <action name="ShowMenu" menu="root-menu"/>
+      </mousebind>
+    </context>
+  </mouse>
+</labwc_config>

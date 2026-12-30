@@ -1,0 +1,12 @@
+config BR2_PACKAGE_GRIM
+	bool "grim"
+	depends on BR2_USE_MMU
+	depends on !BR2_STATIC_LIBS
+	depends on BR2_PACKAGE_WAYLAND
+	select BR2_PACKAGE_CAIRO
+	select BR2_PACKAGE_PIXMAN
+	select BR2_PACKAGE_WAYLAND_PROTOCOLS
+	help
+	  Grab images (screenshots) from a Wayland compositor.
+
+	  https://gitlab.freedesktop.org/emersion/grim

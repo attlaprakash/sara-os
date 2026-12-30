@@ -1,0 +1,12 @@
+config BR2_PACKAGE_SLURP
+	bool "slurp"
+	depends on BR2_USE_MMU
+	depends on !BR2_STATIC_LIBS
+	depends on BR2_PACKAGE_WAYLAND
+	select BR2_PACKAGE_CAIRO
+	select BR2_PACKAGE_LIBXKBCOMMON
+	select BR2_PACKAGE_WAYLAND_PROTOCOLS
+	help
+	  Select a region in a Wayland compositor.
+
+	  https://github.com/emersion/slurp

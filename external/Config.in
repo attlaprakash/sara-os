@@ -1,0 +1,20 @@
+menu "SaraOS Custom Packages"
+
+source "$BR2_EXTERNAL_SARA_OS_PATH/package/chrono-date/Config.in"
+source "$BR2_EXTERNAL_SARA_OS_PATH/package/gtk-layer-shell/Config.in"
+source "$BR2_EXTERNAL_SARA_OS_PATH/package/labwc/Config.in"
+source "$BR2_EXTERNAL_SARA_OS_PATH/package/waybar/Config.in"
+source "$BR2_EXTERNAL_SARA_OS_PATH/package/fuzzel/Config.in"
+source "$BR2_EXTERNAL_SARA_OS_PATH/package/mako-notify/Config.in"
+source "$BR2_EXTERNAL_SARA_OS_PATH/package/swaylock/Config.in"
+source "$BR2_EXTERNAL_SARA_OS_PATH/package/grim/Config.in"
+source "$BR2_EXTERNAL_SARA_OS_PATH/package/slurp/Config.in"
+source "$BR2_EXTERNAL_SARA_OS_PATH/package/libxfce4util/Config.in"
+source "$BR2_EXTERNAL_SARA_OS_PATH/package/xfconf/Config.in"
+source "$BR2_EXTERNAL_SARA_OS_PATH/package/libxfce4windowing/Config.in"
+source "$BR2_EXTERNAL_SARA_OS_PATH/package/libxfce4ui/Config.in"
+source "$BR2_EXTERNAL_SARA_OS_PATH/package/exo/Config.in"
+source "$BR2_EXTERNAL_SARA_OS_PATH/package/thunar/Config.in"
+source "$BR2_EXTERNAL_SARA_OS_PATH/package/firefox-bin/Config.in"
+
+endmenu

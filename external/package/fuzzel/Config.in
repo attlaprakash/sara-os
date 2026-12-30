@@ -1,0 +1,20 @@
+config BR2_PACKAGE_FUZZEL
+	bool "fuzzel"
+	depends on BR2_USE_MMU
+	depends on BR2_USE_WCHAR
+	depends on !BR2_STATIC_LIBS
+	depends on BR2_TOOLCHAIN_HAS_THREADS
+	depends on BR2_PACKAGE_WAYLAND
+	select BR2_PACKAGE_CAIRO
+	select BR2_PACKAGE_CAIRO_PNG
+	select BR2_PACKAGE_FCFT
+	select BR2_PACKAGE_LIBPNG
+	select BR2_PACKAGE_LIBXKBCOMMON
+	select BR2_PACKAGE_PIXMAN
+	select BR2_PACKAGE_TLLIST
+	select BR2_PACKAGE_WAYLAND_PROTOCOLS
+	help
+	  Fuzzel is a Wayland-native application launcher, similar to
+	  rofi's drun mode. Fast, tiny RAM footprint, SVG/PNG icon support.
+
+	  https://codeberg.org/dnkl/fuzzel

@@ -1,0 +1,126 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 28,
+    "margin-top": 0,
+    "margin-left": 0,
+    "margin-right": 0,
+    "spacing": 2,
+
+    "modules-left": [
+        "custom/apple",
+        "custom/app-files",
+        "custom/menu-sara",
+        "custom/menu-firefox",
+        "custom/menu-term"
+    ],
+    "modules-center": [
+        "wlr/taskbar"
+    ],
+    "modules-right": [
+        "cpu",
+        "memory",
+        "network",
+        "wireplumber",
+        "battery",
+        "custom/spotlight",
+        "clock",
+        "custom/power"
+    ],
+
+    "custom/apple": {
+        "format": "◈",
+        "tooltip": "SaraOS Menu (Ctrl+Alt+Del)",
+        "on-click": "sara-powermenu"
+    },
+
+    "custom/app-files": {
+        "format": "Files",
+        "tooltip": "Open File Explorer (Win+E)",
+        "on-click": "thunar"
+    },
+
+    "custom/menu-sara": {
+        "format": "Sara Browser",
+        "tooltip": "Open Sara Browser (Win+B)",
+        "on-click": "sara-browser"
+    },
+
+    "custom/menu-firefox": {
+        "format": "Firefox",
+        "tooltip": "Open Firefox (Win+Shift+B)",
+        "on-click": "firefox"
+    },
+
+    "custom/menu-term": {
+        "format": "Terminal",
+        "tooltip": "Open Terminal (Win+T)",
+        "on-click": "foot"
+    },
+
+    "wlr/taskbar": {
+        "format": "{icon} {title:.20}",
+        "icon-size": 14,
+        "spacing": 4,
+        "on-click": "activate",
+        "on-click-middle": "close",
+        "ignore-list": []
+    },
+
+    "cpu": {
+        "format": "CPU {usage}%",
+        "interval": 2,
+        "on-click": "foot -T 'Activity Monitor' htop"
+    },
+
+    "memory": {
+        "format": "RAM {used:0.1f}G",
+        "tooltip-format": "Used: {used:0.2f} GiB / {total:0.2f} GiB ({percentage}%)\nAvailable: {avail:0.2f} GiB",
+        "interval": 2,
+        "on-click": "foot -T 'Memory Usage' sara-ram --pause"
+    },
+
+    "network": {
+        "format-wifi": "Wi-Fi {signalStrength}%",
+        "format-ethernet": "ETH",
+        "format-disconnected": "Offline",
+        "tooltip-format-wifi": "{essid} ({signalStrength}%) — {ipaddr}",
+        "on-click": "sara-wifi"
+    },
+
+    "wireplumber": {
+        "format": "Vol {volume}%",
+        "format-muted": "Muted",
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "on-scroll-up": "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+",
+        "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
+    },
+
+    "battery": {
+        "format": "{capacity}%",
+        "format-charging": "⚡{capacity}%",
+        "format-plugged": "AC {capacity}%",
+        "states": {
+            "warning": 25,
+            "critical": 12
+        }
+    },
+
+    "custom/spotlight": {
+        "format": "⌕",
+        "tooltip": "Spotlight Search (Win+S)",
+        "on-click": "fuzzel"
+    },
+
+    "clock": {
+        "format": "{:%a %b %d  %I:%M %p}",
+        "format-alt": "{:%Y-%m-%d  %H:%M:%S}",
+        "tooltip-format": "<big>{:%B %Y}</big>\n<tt><small>{calendar}</small></tt>"
+    },
+
+    "custom/power": {
+        "format": "⏻",
+        "tooltip": "Power Menu",
+        "on-click": "sara-powermenu"
+    }
+}

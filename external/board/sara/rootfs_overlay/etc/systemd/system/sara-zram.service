@@ -1,0 +1,14 @@
+[Unit]
+Description=Configure compressed zram swap for low-RAM responsiveness
+DefaultDependencies=no
+After=systemd-modules-load.service
+Before=swap.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/bin/sara-zram-setup
+ExecStop=/bin/sh -c 'for d in /dev/zram*; do [ -b "$d" ] && swapoff "$d" 2>/dev/null || true; done'
+
+[Install]
+WantedBy=multi-user.target

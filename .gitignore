@@ -1,0 +1,7 @@
+# Build artifacts & downloaded Buildroot source/tarballs
+build/
+dl/
+output/
+*.iso
+*.iso.sha256
+.cache/

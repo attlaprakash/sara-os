@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="fxbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2C1B4E"/>
+      <stop offset="100%" stop-color="#141428"/>
+    </linearGradient>
+    <linearGradient id="fxring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFCA4B"/>
+      <stop offset="50%" stop-color="#FF5A36"/>
+      <stop offset="100%" stop-color="#9E33FF"/>
+    </linearGradient>
+    <radialGradient id="fxcore" cx="55%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </radialGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#fxbg)"/>
+  <circle cx="32" cy="33" r="18" fill="url(#fxring)"/>
+  <circle cx="32" cy="33" r="11" fill="url(#fxcore)"/>
+  <path d="M19 23C24 14 39 14 46 21C41 18 33 19 29 24C25 29 25 36 29 40C22 39 16 32 19 23Z" fill="#FFD166" fill-opacity="0.9"/>
+</svg>

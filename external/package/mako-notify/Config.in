@@ -1,0 +1,18 @@
+config BR2_PACKAGE_MAKO_NOTIFY
+	bool "mako-notify"
+	depends on BR2_USE_MMU
+	depends on !BR2_STATIC_LIBS
+	depends on BR2_TOOLCHAIN_HAS_THREADS
+	depends on BR2_PACKAGE_WAYLAND
+	depends on BR2_PACKAGE_SYSTEMD
+	select BR2_PACKAGE_CAIRO
+	select BR2_PACKAGE_PANGO
+	select BR2_PACKAGE_GDK_PIXBUF
+	select BR2_PACKAGE_WAYLAND_PROTOCOLS
+	help
+	  mako is a lightweight notification daemon for Wayland compositors
+	  that support the layer-shell protocol.
+
+	  Named mako-notify in Buildroot to avoid colliding with python-mako.
+
+	  https://github.com/emersion/mako

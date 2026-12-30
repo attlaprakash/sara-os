@@ -1,0 +1,16 @@
+# Enforce LF line endings for Linux buildroot scripts, configs, and overlays
+* text=auto eol=lf
+*.sh text eol=lf
+*.mk text eol=lf
+Config.in text eol=lf
+*.fragment text eol=lf
+*_defconfig text eol=lf
+*.conf text eol=lf
+*.ini text eol=lf
+*.cfg text eol=lf
+*.css text eol=lf
+*.jsonc text eol=lf
+*.xml text eol=lf
+*.yml text eol=lf
+*.png binary
+*.iso binary

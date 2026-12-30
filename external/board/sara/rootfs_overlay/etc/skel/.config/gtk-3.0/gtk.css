@@ -1,0 +1,165 @@
+/* ============================================================================
+ * SaraOS GTK3 Styling
+ * - Global apps: macOS Dark Mode surfaces & System Blue (#0A84FF)
+ * - Thunar: Windows 11 File Explorer Dark Mica layout & rounded controls
+ * ============================================================================ */
+
+/* --- Base macOS Dark Mode Accent --- */
+@define-color theme_selected_bg_color #0A84FF;
+@define-color theme_selected_fg_color #FFFFFF;
+
+/* --- Windows 11 File Explorer styling for Thunar --- */
+window.thunar {
+    background-color: #202020;
+    color: #F3F3F3;
+    font-family: "DejaVu Sans", sans-serif;
+}
+
+window.thunar menubar {
+    background-color: #202020;
+    color: #E5E5E5;
+    padding: 2px 6px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+window.thunar menubar > menuitem {
+    border-radius: 6px;
+    padding: 4px 10px;
+}
+
+window.thunar menubar > menuitem:hover {
+    background-color: rgba(255, 255, 255, 0.09);
+}
+
+/* Command / Toolbar ribbon (Win11 rounded floating strip) */
+window.thunar toolbar {
+    background-color: #292929;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 6px 8px;
+}
+
+window.thunar toolbar button {
+    border-radius: 7px;
+    padding: 4px 8px;
+    margin: 0 2px;
+    background: transparent;
+    color: #F3F3F3;
+}
+
+window.thunar toolbar button:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Address / Location bar (Win11 rounded pill box) */
+window.thunar .location-bar,
+window.thunar .path-bar {
+    background-color: #1A1A1A;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    padding: 2px 6px;
+}
+
+window.thunar .path-bar button {
+    border-radius: 6px;
+    padding: 2px 8px;
+    background: transparent;
+    color: #E5E5E5;
+}
+
+window.thunar .path-bar button:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+window.thunar .path-bar button:checked {
+    background-color: rgba(10, 132, 255, 0.22);
+    color: #FFFFFF;
+}
+
+/* Tabs (Windows 11 Explorer rounded top tabs) */
+window.thunar notebook > header {
+    background-color: #1C1C1C;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 4px 6px 0 6px;
+}
+
+window.thunar notebook > header tab {
+    background-color: transparent;
+    border-radius: 8px 8px 0 0;
+    padding: 6px 14px;
+    margin-right: 2px;
+    color: #B5B5B5;
+    border: 1px solid transparent;
+    border-bottom: none;
+}
+
+window.thunar notebook > header tab:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+    color: #FFFFFF;
+}
+
+window.thunar notebook > header tab:checked {
+    background-color: #292929;
+    color: #FFFFFF;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Navigation Sidebar (Win11 Mica left rail + blue pill indicator) */
+window.thunar .sidebar {
+    background-color: #1D1D1D;
+    border-right: 1px solid rgba(255, 255, 255, 0.07);
+    padding: 6px 4px;
+}
+
+window.thunar .sidebar treeview {
+    background-color: transparent;
+    color: #E5E5E5;
+    padding: 3px 6px;
+}
+
+window.thunar .sidebar treeview:selected {
+    background-color: rgba(255, 255, 255, 0.11);
+    border-left: 3px solid #0A84FF;
+    border-radius: 6px;
+    color: #FFFFFF;
+}
+
+window.thunar .sidebar treeview:hover {
+    background-color: rgba(255, 255, 255, 0.07);
+    border-radius: 6px;
+}
+
+/* Main File Canvas (clean dark slate grid) */
+window.thunar .standard-view,
+window.thunar iconview,
+window.thunar .view {
+    background-color: #191919;
+    color: #F3F3F3;
+}
+
+window.thunar .view:selected,
+window.thunar iconview:selected {
+    background-color: rgba(10, 132, 255, 0.30);
+    border: 1px solid rgba(10, 132, 255, 0.65);
+    border-radius: 6px;
+    color: #FFFFFF;
+}
+
+/* Status bar */
+window.thunar statusbar {
+    background-color: #202020;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    color: #A0A0A5;
+    padding: 2px 10px;
+}
+
+/* Sleek thin overlay scrollbars */
+scrollbar slider {
+    min-width: 6px;
+    min-height: 6px;
+    border-radius: 99px;
+    background-color: rgba(255, 255, 255, 0.22);
+}
+
+scrollbar slider:hover {
+    background-color: rgba(255, 255, 255, 0.38);
+}

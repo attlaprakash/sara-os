@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Sara Browser launcher
+# Runs the bundled SĀRA web app inside a dedicated standalone Firefox profile
+# so it feels like a calm, precision native browser window on SaraOS.
+# (When a compiled native Sara Browser binary is ready, drop it at
+#  /opt/sara-browser/sara-browser and it will be preferred automatically.)
+
+if [ -x /opt/sara-browser/sara-browser ]; then
+    exec /opt/sara-browser/sara-browser "$@"
+fi
+
+PROFILE_DIR="${HOME}/.local/share/sara-browser-profile"
+mkdir -p "${PROFILE_DIR}"
+
+# Seed minimal calm Sara Browser preferences on first run
+if [ ! -f "${PROFILE_DIR}/user.js" ]; then
+    cat > "${PROFILE_DIR}/user.js" <<'EOF'
+user_pref("browser.shell.checkDefaultBrowser", false);
+user_pref("browser.tabs.inTitlebar", 1);
+user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
+user_pref("browser.startup.homepage", "file:///usr/share/sara-browser/index.html");
+user_pref("browser.startup.page", 1);
+user_pref("ui.systemUsesDarkTheme", 1);
+user_pref("browser.theme.content-theme", 0);
+user_pref("browser.theme.toolbar-theme", 0);
+EOF
+fi
+
+export MOZ_ENABLE_WAYLAND=1
+export GDK_BACKEND=wayland
+
+if [ $# -gt 0 ]; then
+    exec firefox --profile "${PROFILE_DIR}" --new-instance --name "sara-browser" "$@"
+else
+    exec firefox --profile "${PROFILE_DIR}" --new-instance --name "sara-browser" \
+        "file:///usr/share/sara-browser/index.html"
+fi

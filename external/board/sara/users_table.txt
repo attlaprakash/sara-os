@@ -1,0 +1,2 @@
+# username uid group gid password home shell groups comment
+sara 1000 sara 1000 =sara /home/sara /bin/bash wheel,video,audio,input,render,netdev,lp SaraOS Live User

@@ -1,0 +1,11 @@
+# <name> <type> <mode> <uid> <gid> <major> <minor> <start> <inc> <count>
+/usr/local/bin/sara-browser      f 755 0 0 - - - - -
+/usr/local/bin/sara-powermenu    f 755 0 0 - - - - -
+/usr/local/bin/sara-wifi         f 755 0 0 - - - - -
+/usr/local/bin/sara-screenshot   f 755 0 0 - - - - -
+/usr/local/bin/sara-ram          f 755 0 0 - - - - -
+/usr/local/bin/sara-zram-setup   f 755 0 0 - - - - -
+/etc/labwc-session.sh              f 755 0 0 - - - - -
+/home/sara                       d 700 1000 1000 - - - - -
+/home/sara/.config               d 755 1000 1000 - - - - -
+/home/sara/.local                d 755 1000 1000 - - - - -

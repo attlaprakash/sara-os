@@ -1,0 +1,8 @@
+config BR2_PACKAGE_CHRONO_DATE
+	bool "chrono-date"
+	depends on BR2_INSTALL_LIBSTDCPP
+	help
+	  A date and time library based on the C++11/14/17 <chrono>
+	  header by Howard Hinnant.
+
+	  https://github.com/HowardHinnant/date

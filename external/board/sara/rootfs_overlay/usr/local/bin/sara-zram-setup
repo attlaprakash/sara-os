@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+modprobe zram 2>/dev/null || true
+
+mem_kb="$(awk '/^MemTotal:/ {print $2}' /proc/meminfo)"
+zram_kb="$(( mem_kb / 2 ))"
+
+dev="$(zramctl --find --size "${zram_kb}K" --algorithm zstd)"
+mkswap "${dev}" >/dev/null
+swapon -p 100 "${dev}"
+echo "[sara-zram] Activated ${dev} (${zram_kb}K zstd)"

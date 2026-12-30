@@ -1,0 +1,7 @@
+NAME="SaraOS"
+PRETTY_NAME="SaraOS 0.1 (@BUILD_DATE@)"
+ID=sara
+ID_LIKE=buildroot
+VERSION_ID="0.1"
+HOME_URL="https://example.invalid/sara-os"
+ANSI_COLOR="38;2;56;189;248"

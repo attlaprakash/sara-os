@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if ! command -v nmcli >/dev/null 2>&1; then
+    notify-send "Wi-Fi" "NetworkManager (nmcli) is not available."
+    exit 1
+fi
+
+networks="$(nmcli -t -f IN-USE,SSID,SIGNAL,SECURITY device wifi list --rescan auto 2>/dev/null \
+    | awk -F: '$2 != "" { mark = ($1 == "*") ? "● " : "  "; printf "%s%s  (%s%% %s)\n", mark, $2, $3, $4 }' \
+    | sort -u)"
+
+if [ -z "${networks}" ]; then
+    notify-send "Wi-Fi" "No wireless networks found."
+    exit 0
+fi
+
+selection="$(printf "%s\n" "${networks}" | fuzzel --dmenu --prompt="Wi-Fi  " --lines=10 --width=40)"
+[ -z "${selection}" ] && exit 0
+
+ssid="$(printf "%s" "${selection}" | sed -E 's/^[● ]+//; s/  \([0-9]+%.*$//')"
+
+if nmcli device wifi connect "${ssid}"; then
+    notify-send "Wi-Fi Connected" "Connected to ${ssid}"
+else
+    password="$(printf "" | fuzzel --dmenu --password --prompt="Password (${ssid})  " --lines=0 --width=40)"
+    [ -z "${password}" ] && exit 0
+    if nmcli device wifi connect "${ssid}" password "${password}"; then
+        notify-send "Wi-Fi Connected" "Connected to ${ssid}"
+    else
+        notify-send -u critical "Wi-Fi Failed" "Could not connect to ${ssid}"
+    fi
+fi

@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<openbox_menu>
+  <menu id="root-menu" label="SaraOS">
+    <item label="Spotlight Search   (Win+S)">
+      <action name="Execute" command="fuzzel"/>
+    </item>
+    <separator/>
+    <item label="File Explorer   (Win+E)">
+      <action name="Execute" command="thunar"/>
+    </item>
+    <item label="Sara Browser   (Win+B)">
+      <action name="Execute" command="sara-browser"/>
+    </item>
+    <item label="Firefox   (Win+Shift+B)">
+      <action name="Execute" command="firefox"/>
+    </item>
+    <item label="Terminal   (Win+T)">
+      <action name="Execute" command="foot"/>
+    </item>
+    <separator/>
+    <item label="Task Manager   (Ctrl+Shift+Esc)">
+      <action name="Execute" command="foot -T 'Activity Monitor' htop"/>
+    </item>
+    <item label="Memory Summary">
+      <action name="Execute" command="foot -T 'Memory Usage' sara-ram --pause"/>
+    </item>
+    <item label="Wi-Fi Settings   (Win+I)">
+      <action name="Execute" command="sara-wifi"/>
+    </item>
+    <item label="Snipping Tool   (Win+Shift+S)">
+      <action name="Execute" command="sara-screenshot region"/>
+    </item>
+    <separator/>
+    <item label="Reload Desktop   (Win+Shift+R)">
+      <action name="Reconfigure"/>
+    </item>
+    <item label="Lock Screen   (Win+L)">
+      <action name="Execute" command="swaylock"/>
+    </item>
+    <item label="Shut Down / Restart...">
+      <action name="Execute" command="sara-powermenu"/>
+    </item>
+  </menu>
+</openbox_menu>

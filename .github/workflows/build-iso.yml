@@ -1,0 +1,74 @@
+name: Build SaraOS ISO
+
+on:
+  workflow_dispatch:
+    inputs:
+      buildroot_version:
+        description: "Buildroot release version"
+        required: false
+        default: "2026.11"
+  push:
+    branches: [ main ]
+    paths:
+      - "external/**"
+      - "scripts/build.sh"
+      - ".github/workflows/build-iso.yml"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-iso:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+
+    steps:
+      - name: Maximize free runner disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Buildroot host dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            bc build-essential bzip2 cpio curl file git gzip \
+            libelf-dev libncurses-dev libssl-dev patch perl python3 \
+            rsync sed tar unzip wget xz-utils xorriso dosfstools mtools zstd
+
+      - name: Cache Buildroot downloads
+        uses: actions/cache@v4
+        with:
+          path: dl
+          key: buildroot-dl-${{ github.event.inputs.buildroot_version || '2026.11' }}-${{ hashFiles('external/configs/**', 'external/package/**/*.mk') }}
+          restore-keys: |
+            buildroot-dl-${{ github.event.inputs.buildroot_version || '2026.11' }}-
+            buildroot-dl-
+
+      - name: Cache Buildroot ccache
+        uses: actions/cache@v4
+        with:
+          path: ~/.buildroot-ccache
+          key: buildroot-ccache-${{ github.event.inputs.buildroot_version || '2026.11' }}-${{ hashFiles('external/configs/**') }}
+          restore-keys: |
+            buildroot-ccache-${{ github.event.inputs.buildroot_version || '2026.11' }}-
+
+      - name: Build bootable hybrid ISO
+        env:
+          BR_VERSION: ${{ github.event.inputs.buildroot_version || '2026.11' }}
+        run: |
+          chmod +x scripts/build.sh
+          ./scripts/build.sh
+
+      - name: Upload ISO artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sara-os-x86_64-iso
+          path: |
+            output/images/sara-os-x86_64.iso
+            output/images/sara-os-x86_64.iso.sha256
+          retention-days: 14

@@ -1,0 +1,18 @@
+config BR2_PACKAGE_THUNAR
+	bool "thunar"
+	depends on BR2_USE_MMU
+	depends on BR2_USE_WCHAR
+	depends on !BR2_STATIC_LIBS
+	depends on BR2_TOOLCHAIN_HAS_THREADS
+	depends on BR2_PACKAGE_LIBGTK3
+	select BR2_PACKAGE_EXO
+	select BR2_PACKAGE_LIBGLIB2
+	select BR2_PACKAGE_LIBXFCE4UI
+	select BR2_PACKAGE_LIBXFCE4UTIL
+	select BR2_PACKAGE_LIBXFCE4WINDOWING
+	select BR2_PACKAGE_XFCONF
+	help
+	  Modern, fast file manager from Xfce 4.20, styled in SaraOS
+	  with a Windows 11 File Explorer dark Mica theme.
+
+	  https://gitlab.xfce.org/xfce/thunar

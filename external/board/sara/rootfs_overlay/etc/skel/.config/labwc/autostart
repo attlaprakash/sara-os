@@ -1,0 +1,16 @@
+# SaraOS Labwc Autostart — Exact macOS Dark Mode Layout
+
+# Wallpaper (macOS Sequoia/Sonoma-inspired midnight gradient)
+swaybg -i /usr/share/backgrounds/sara-default.png -m fill &
+
+# Notification Center banners (top-right, macOS frosted glass)
+mako &
+
+# macOS Top Menu Bar (full-width translucent 28px bar)
+waybar -c ~/.config/waybar/config.jsonc -s ~/.config/waybar/style.css &
+
+# macOS Floating Bottom Dock (centered frosted pill dock with app icons)
+waybar -c ~/.config/waybar/dock.jsonc -s ~/.config/waybar/dock.css &
+
+# Subtle welcome notification
+(sleep 1.4 && notify-send "Welcome to SaraOS" "Win+E: Files  •  Win+B: Sara Browser  •  Win+S: Spotlight  •  Alt+F4: Close") &

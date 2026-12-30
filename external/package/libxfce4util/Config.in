@@ -1,0 +1,11 @@
+config BR2_PACKAGE_LIBXFCE4UTIL
+	bool "libxfce4util"
+	depends on BR2_USE_MMU
+	depends on BR2_USE_WCHAR
+	depends on !BR2_STATIC_LIBS
+	depends on BR2_TOOLCHAIN_HAS_THREADS
+	select BR2_PACKAGE_LIBGLIB2
+	help
+	  Basic non-GUI utility library for Xfce 4.20 components.
+
+	  https://gitlab.xfce.org/xfce/libxfce4util

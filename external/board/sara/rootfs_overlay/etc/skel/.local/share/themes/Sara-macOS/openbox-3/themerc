@@ -1,0 +1,67 @@
+# Sara-macOS Theme (Exact macOS Dark Mode palette — Sequoia/Sonoma)
+# Active surface: #252527  |  Inactive: #1E1E20  |  Rim: #3A3A3D  |  Accent: #0A84FF
+
+border.width: 1
+padding.width: 12
+padding.height: 8
+window.handle.width: 0
+window.client.padding.width: 0
+
+window.titlebar.padding.width: 10
+window.titlebar.padding.height: 7
+window.button.width: 14
+window.button.height: 14
+window.button.spacing: 7
+
+# Window Borders & Shadows
+window.active.border.color: #4A4A4F
+window.inactive.border.color: #2E2E32
+window.active.shadow.color: #000000B3
+window.inactive.shadow.color: #00000059
+
+# Titlebars (macOS dark unified toolbar feel)
+window.active.title.bg: flat solid
+window.active.title.bg.color: #28282B
+window.inactive.title.bg: flat solid
+window.inactive.title.bg.color: #1F1F22
+
+window.active.label.bg: parentrelative
+window.active.label.text.color: #F5F5F7
+window.inactive.label.bg: parentrelative
+window.inactive.label.text.color: #6E6E73
+
+window.label.text.justify: center
+
+# Traffic Light Button fallback styling (SVGs in ../labwc/ render actual circles)
+window.active.button.unpressed.image.color: #FF5F57
+window.inactive.button.unpressed.image.color: #4E4E50
+window.active.button.hover.bg: parentrelative
+window.inactive.button.hover.bg: parentrelative
+
+# macOS Context Menus
+menu.width.min: 230
+menu.width.max: 320
+menu.border.width: 1
+menu.border.color: #FFFFFF26
+menu.overlap.x: -2
+menu.overlap.y: 0
+
+menu.items.bg: flat solid
+menu.items.bg.color: #252528F2
+menu.items.text.color: #F5F5F7
+menu.items.disabled.text.color: #6E6E73
+
+menu.items.active.bg: flat solid
+menu.items.active.bg.color: #0A84FF
+menu.items.active.text.color: #FFFFFF
+
+menu.separator.color: #FFFFFF1F
+menu.separator.padding.width: 10
+menu.separator.padding.height: 5
+
+# OSD (Alt+Tab switcher — macOS glass HUD)
+osd.bg: flat solid
+osd.bg.color: #1C1C1EE6
+osd.border.width: 1
+osd.border.color: #FFFFFF26
+osd.label.text.color: #F5F5F7

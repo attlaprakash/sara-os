@@ -1,0 +1,95 @@
+/* SaraOS macOS Floating Glass Dock (Centered Pill) */
+
+* {
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+    font-family: "DejaVu Sans", sans-serif;
+}
+
+window#waybar {
+    background: transparent;
+}
+
+box.modules-center {
+    background: rgba(28, 28, 32, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 20px;
+    padding: 6px 10px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+#custom-dock-launchpad,
+#custom-dock-files,
+#custom-dock-sara,
+#custom-dock-firefox,
+#custom-dock-term,
+#custom-dock-monitor,
+#custom-dock-settings,
+#custom-dock-power {
+    min-width: 46px;
+    min-height: 46px;
+    margin: 0 3px;
+    border-radius: 12px;
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 44px 44px;
+    transition: all 140ms ease;
+}
+
+#custom-dock-launchpad {
+    background-image: url("file:///usr/share/icons/sara-dock/launchpad.svg");
+}
+#custom-dock-files {
+    background-image: url("file:///usr/share/icons/sara-dock/files.svg");
+}
+#custom-dock-sara {
+    background-image: url("file:///usr/share/icons/sara-dock/sara-browser.png");
+    background-size: 42px 42px;
+}
+#custom-dock-firefox {
+    background-image: url("file:///usr/share/icons/sara-dock/firefox.svg");
+}
+#custom-dock-term {
+    background-image: url("file:///usr/share/icons/sara-dock/terminal.svg");
+}
+#custom-dock-monitor {
+    background-image: url("file:///usr/share/icons/sara-dock/monitor.svg");
+}
+#custom-dock-settings {
+    background-image: url("file:///usr/share/icons/sara-dock/settings.svg");
+}
+#custom-dock-power {
+    background-image: url("file:///usr/share/icons/sara-dock/power.svg");
+}
+
+#custom-dock-launchpad:hover,
+#custom-dock-files:hover,
+#custom-dock-sara:hover,
+#custom-dock-firefox:hover,
+#custom-dock-term:hover,
+#custom-dock-monitor:hover,
+#custom-dock-settings:hover,
+#custom-dock-power:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    background-size: 48px 48px;
+}
+
+#custom-dock-sep {
+    color: rgba(255, 255, 255, 0.2);
+    font-size: 28px;
+    padding: 0 4px;
+}
+
+tooltip {
+    background: rgba(28, 28, 30, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 10px;
+}
+
+tooltip label {
+    color: #F5F5F7;
+    font-size: 12px;
+    padding: 3px 8px;
+}

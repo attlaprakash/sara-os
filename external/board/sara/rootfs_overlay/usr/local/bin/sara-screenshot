@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+MODE="${1:-region}"
+OUT_DIR="${HOME}/Pictures/Screenshots"
+mkdir -p "${OUT_DIR}"
+FILE="${OUT_DIR}/sara-$(date +%Y%m%d-%H%M%S).png"
+
+case "${MODE}" in
+    full)
+        grim "${FILE}"
+        ;;
+    region)
+        GEOM="$(slurp)"
+        [ -z "${GEOM}" ] && exit 0
+        grim -g "${GEOM}" "${FILE}"
+        ;;
+    *)
+        echo "Usage: sara-screenshot [full|region]" >&2
+        exit 1
+        ;;
+esac
+
+notify-send "Screenshot Saved" "${FILE}"

@@ -1,0 +1,66 @@
+{
+    "layer": "top",
+    "position": "bottom",
+    "exclusive": true,
+    "passthrough": false,
+    "margin-bottom": 8,
+    "height": 62,
+    "spacing": 4,
+
+    "modules-center": [
+        "custom/dock-launchpad",
+        "custom/dock-files",
+        "custom/dock-sara",
+        "custom/dock-firefox",
+        "custom/dock-term",
+        "custom/dock-monitor",
+        "custom/dock-sep",
+        "custom/dock-settings",
+        "custom/dock-power"
+    ],
+
+    "custom/dock-launchpad": {
+        "format": " ",
+        "tooltip": "Launchpad / Spotlight (Win+S)",
+        "on-click": "fuzzel"
+    },
+    "custom/dock-files": {
+        "format": " ",
+        "tooltip": "File Explorer — Thunar (Win+E)",
+        "on-click": "thunar"
+    },
+    "custom/dock-sara": {
+        "format": " ",
+        "tooltip": "Sara Browser (Win+B)",
+        "on-click": "sara-browser"
+    },
+    "custom/dock-firefox": {
+        "format": " ",
+        "tooltip": "Firefox (Win+Shift+B)",
+        "on-click": "firefox"
+    },
+    "custom/dock-term": {
+        "format": " ",
+        "tooltip": "Terminal — Foot (Win+T)",
+        "on-click": "foot"
+    },
+    "custom/dock-monitor": {
+        "format": " ",
+        "tooltip": "Activity Monitor (Ctrl+Shift+Esc)",
+        "on-click": "foot -T 'Activity Monitor' htop"
+    },
+    "custom/dock-sep": {
+        "format": "│",
+        "tooltip": false
+    },
+    "custom/dock-settings": {
+        "format": " ",
+        "tooltip": "Wi-Fi & Settings (Win+I)",
+        "on-click": "sara-wifi"
+    },
+    "custom/dock-power": {
+        "format": " ",
+        "tooltip": "Power Menu (Ctrl+Alt+Del)",
+        "on-click": "sara-powermenu"
+    }
+}

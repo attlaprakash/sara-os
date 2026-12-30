@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="heritage">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SĀRA (సార) — The Web, Distilled | A Calm, Precision Web Browser</title>
+  <meta name="description" content="SĀRA (సార) is a calm, fast, editorial web browser. Explore the SĀRA browser experience, its four official palettes, and the new geometric 'S' brand identity." />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Telugu:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand-lockup" aria-label="SĀRA Browser home">
+        <svg class="sara-mark-svg nav-mark" viewBox="0 0 1000 1000" role="img" aria-label="SĀRA geometric S mark">
+          <circle class="sara-bg" cx="500" cy="500" r="490" /><g transform="translate(17, 4.5)"><polygon class="sara-facet f-1" points="392,190 810,190 602,494" /><polygon class="sara-facet f-2" points="392,190 484,324 274,628 182,496" /><polygon class="sara-facet f-3" points="484,324 602,494 693,627 452,627 363,495" /><polygon class="sara-facet f-4" points="696,363 602,495 786,495" /><polygon class="sara-facet f-5" points="602,495 786,495 693,627" /><polygon class="sara-facet f-6" points="363,495 156,801 570,801" /><polygon class="sara-facet f-7" points="452,627 693,627 570,801" /></g>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-latin">SĀRA</span>
+          <span class="brand-sep" aria-hidden="true">·</span>
+          <span class="brand-telugu" lang="te">సార</span>
+        </span>
+        <span class="brand-badge">Browser</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#browser">The Browser</a>
+        <a href="#themes">Palettes</a>
+        <a href="#identity">Identity</a>
+        <a href="#early-access">Early Access</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="quick-swatches" role="group" aria-label="Quick browser theme switcher">
+          <button class="swatch-dot is-active" data-set-theme="heritage" title="Rooted & Warm (Heritage)" aria-label="Rooted and Warm theme" style="--dot-bg:#2B1B12; --dot-ring:#B84A32;"></button>
+          <button class="swatch-dot" data-set-theme="energetic" title="Modern Energetic (Single Drop)" aria-label="Modern Energetic theme" style="--dot-bg:#E4572E; --dot-ring:#F2C14E;"></button>
+          <button class="swatch-dot" data-set-theme="calm" title="Calm Premium (Editorial)" aria-label="Calm Premium theme" style="--dot-bg:#182230; --dot-ring:#C6923A;"></button>
+          <button class="swatch-dot" data-set-theme="night" title="Night Mode (Pure Monochrome)" aria-label="Night Mode theme" style="--dot-bg:#141210; --dot-ring:#C23B2A;"></button>
+        </div>
+        <a href="#early-access" class="btn btn-sm btn-primary">Preview</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobileNav">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="#browser">The Browser</a>
+      <a href="#themes">Palettes</a>
+      <a href="#identity">Identity</a>
+      <a href="#early-access">Early Access</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="signal-dot" aria-hidden="true"></span>
+            <span>Introducing the SĀRA Web Browser</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="hero-wordmark">
+              <span class="hero-latin">SĀRA</span>
+              <span class="hero-telugu" lang="te">సార</span>
+            </span>
+            <span class="hero-tagline">The Web, Distilled.</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            This is <strong>SĀRA</strong> — a fast, quiet, editorial <strong>web browser</strong> designed to remove visual noise, protect your reading focus, and carry the warmth of Andhra craft into everyday software.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#early-access" class="btn btn-primary">Request Browser Preview</a>
+            <a href="#browser" class="btn btn-ghost">See How It Browses</a>
+          </div>
+
+          <div class="theme-bar" role="region" aria-label="Switch SĀRA browser palette">
+            <span class="theme-bar-label">Live browser palette:</span>
+            <div class="theme-pills" role="tablist">
+              <button class="theme-pill is-active" role="tab" aria-selected="true" data-set-theme="heritage">1. Rooted &amp; Warm</button>
+              <button class="theme-pill" role="tab" aria-selected="false" data-set-theme="energetic">2. Modern Energetic</button>
+              <button class="theme-pill" role="tab" aria-selected="false" data-set-theme="calm">3. Calm Premium</button>
+              <button class="theme-pill" role="tab" aria-selected="false" data-set-theme="night">4. Night Mode</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Live Browser Window Mockup -->
+        <div class="browser-stage" id="browser">
+          <div class="browser-window" role="region" aria-label="Interactive SĀRA browser preview window">
+            <!-- Window Top Bar / Tabs -->
+            <div class="browser-chrome">
+              <div class="window-controls" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+
+              <div class="browser-tabs" role="tablist" aria-label="Sample browser tabs">
+                <button class="browser-tab is-active" role="tab" aria-selected="true" data-btab="newtab">
+                  <svg class="sara-mark-svg tab-favicon" viewBox="0 0 1000 1000" aria-hidden="true">
+                    <circle class="sara-bg" cx="500" cy="500" r="490" /><g transform="translate(17, 4.5)"><polygon class="sara-facet f-1" points="392,190 810,190 602,494" /><polygon class="sara-facet f-2" points="392,190 484,324 274,628 182,496" /><polygon class="sara-facet f-3" points="484,324 602,494 693,627 452,627 363,495" /><polygon class="sara-facet f-4" points="696,363 602,495 786,495" /><polygon class="sara-facet f-5" points="602,495 786,495 693,627" /><polygon class="sara-facet f-6" points="363,495 156,801 570,801" /><polygon class="sara-facet f-7" points="452,627 693,627 570,801" /></g>
+                  </svg>
+                  <span class="tab-label">New Tab — SĀRA</span>
+                </button>
+                <button class="browser-tab" role="tab" aria-selected="false" data-btab="reader">
+                  <svg class="sara-mark-svg tab-favicon" viewBox="0 0 1000 1000" aria-hidden="true">
+                    <circle class="sara-bg" cx="500" cy="500" r="490" /><g transform="translate(17, 4.5)"><polygon class="sara-facet f-1" points="392,190 810,190 602,494" /><polygon class="sara-facet f-2" points="392,190 484,324 274,628 182,496" /><polygon class="sara-facet f-3" points="484,324 602,494 693,627 452,627 363,495" /><polygon class="sara-facet f-4" points="696,363 602,495 786,495" /><polygon class="sara-facet f-5" points="602,495 786,495 693,627" /><polygon class="sara-facet f-6" points="363,495 156,801 570,801" /><polygon class="sara-facet f-7" points="452,627 693,627 570,801" /></g>
+                  </svg>
+                  <span class="tab-label">Reader · Distilled</span>
+                </button>
+                <button class="browser-tab" role="tab" aria-selected="false" data-btab="spec">
+                  <svg class="sara-mark-svg tab-favicon" viewBox="0 0 1000 1000" aria-hidden="true">
+                    <circle class="sara-bg" cx="500" cy="500" r="490" /><g transform="translate(17, 4.5)"><polygon class="sara-facet f-1" points="392,190 810,190 602,494" /><polygon class="sara-facet f-2" points="392,190 484,324 274,628 182,496" /><polygon class="sara-facet f-3" points="484,324 602,494 693,627 452,627 363,495" /><polygon class="sara-facet f-4" points="696,363 602,495 786,495" /><polygon class="sara-facet f-5" points="602,495 786,495 693,627" /><polygon class="sara-facet f-6" points="363,495 156,801 570,801" /><polygon class="sara-facet f-7" points="452,627 693,627 570,801" /></g>
+                  </svg>
+                  <span class="tab-label">Theme &amp; Tokens</span>
+                </button>
+              </div>
+
+              <div class="chrome-status" aria-hidden="true">
+                <span class="chrome-pill">Preview</span>
+              </div>
+            </div>
+
+            <!-- Address Bar -->
+            <div class="browser-toolbar">
+              <div class="nav-arrows" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M13 8a5 5 0 11-1.46-3.54M13 3v2.5h-2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+
+              <div class="address-bar">
+                <svg class="lock-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <rect x="3" y="7" width="10" height="7" rx="1.8" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M5.5 7V5a2.5 2.5 0 015 0v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <span class="address-url" id="addressUrl">sara://newtab</span>
+              </div>
+
+              <button class="distill-toggle" id="distillToggle" title="Toggle Distilled Reader Mode" aria-pressed="true">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M2.5 4h11M2.5 8h8M2.5 12h5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+                <span id="distillLabel">Distilled</span>
+              </button>
+            </div>
+
+            <!-- Viewport Content -->
+            <div class="browser-viewport">
+              <!-- Tab 1: New Tab -->
+              <div class="bview is-active" data-bview="newtab">
+                <div class="newtab-inner">
+                  <div class="newtab-mark-wrap">
+                    <svg class="sara-mark-svg newtab-mark" viewBox="0 0 1000 1000" role="img" aria-label="SĀRA browser mark">
+                      <circle class="sara-bg" cx="500" cy="500" r="490" /><g transform="translate(17, 4.5)"><polygon class="sara-facet f-1" points="392,190 810,190 602,494" /><polygon class="sara-facet f-2" points="392,190 484,324 274,628 182,496" /><polygon class="sara-facet f-3" points="484,324 602,494 693,627 452,627 363,495" /><polygon class="sara-facet f-4" points="696,363 602,495 786,495" /><polygon class="sara-facet f-5" points="602,495 786,495 693,627" /><polygon class="sara-facet f-6" points="363,495 156,801 570,801" /><polygon class="sara-facet f-7" points="452,627 693,627 570,801" /></g>
+                    </svg>
+                    <div class="newtab-brand">
+                      <span class="newtab-latin">SĀRA</span>
+                      <span class="newtab-telugu" lang="te">సార</span>
+                      <span class="newtab-tag">The Web, Distilled.</span>
+                    </div>
+                  </div>
+
+                  <form class="newtab-search" id="mockSearchForm">
+                    <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                      <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.7"/>
+                      <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                    </svg>
+                    <input type="text" id="mockSearchInput" placeholder="Search the web privately or enter an address…" aria-label="Demo browser search bar" />
+                    <span class="kbd-hint">↵</span>
+                  </form>
+
+                  <div class="newtab-shortcuts">
+                    <button type="button" class="shortcut-tile" data-open-btab="reader">
+                      <span class="shortcut-glyph">Aa</span>
+                      <span>Reader Mode</span>
+                    </button>
+                    <button type="button" class="shortcut-tile" data-open-btab="spec">
+                      <span class="shortcut-glyph">◈</span>
+                      <span>Theme Tokens</span>
+                    </button>
+                    <a href="#identity" class="shortcut-tile">
+                      <span class="shortcut-glyph">◧</span>
+                      <span>Mark Study</span>
+                    </a>
+                    <a href="#early-access" class="shortcut-tile">
+                      <span class="shortcut-glyph">↓</span>
+                      <span>Get Preview</span>
+                    </a>
+                  </div>
+
+                  <p class="search-feedback" id="searchFeedback" aria-live="polite"></p>
+                </div>
+              </div>
+
+              <!-- Tab 2: Reader Mode -->
+              <div class="bview" data-bview="reader">
+                <div class="reader-inner" id="readerSurface">
+                  <div class="clutter-banner" aria-hidden="true">
+                    <span>🍪 Accept all 148 cookies?</span>
+                    <span>Subscribe for $9/mo</span>
+                    <span>✕ Popup suppressed by SĀRA</span>
+                  </div>
+                  <div class="clutter-sidebar" aria-hidden="true">
+                    <div class="ad-block">Ad Slot · Autoplay Video</div>
+                    <div class="ad-block">Newsletter Modal</div>
+                    <div class="ad-block">Tracker Script (blocked)</div>
+                  </div>
+                  <article class="reader-article">
+                    <span class="reader-kicker">SĀRA Reading Engine · 3 min read</span>
+                    <h2>Why the browser deserves to feel quiet again.</h2>
+                    <p>
+                      Most modern browsers compete for your attention with sidebars, notification badges, shopping nags, and overlapping prompts. SĀRA takes its name from the Telugu word <em>sāra</em> (<span lang="te">సార</span>) — essence, substance, distillate.
+                    </p>
+                    <p>
+                      Press one control and any article sheds its chrome, leaving balanced line lengths, honest margins, and sharp contrast in whichever of SĀRA’s four palettes suits the room you are reading in.
+                    </p>
+                    <div class="reader-footer-meta">
+                      <span id="readerModeNote">Distilled view active — popups &amp; clutter stripped.</span>
+                      <button type="button" class="text-action" id="readerInlineToggle">Compare with raw page</button>
+                    </div>
+                  </article>
+                </div>
+              </div>
+
+              <!-- Tab 3: Theme & Tokens -->
+              <div class="bview" data-bview="spec">
+                <div class="spec-inner">
+                  <div class="spec-header">
+                    <div>
+                      <span class="reader-kicker">Active Browser Profile</span>
+                      <h3 id="specThemeName">1. Rooted &amp; Warm (Heritage)</h3>
+                    </div>
+                    <span class="mono-tag" id="specThemeTag">data-theme="heritage"</span>
+                  </div>
+                  <p class="spec-desc" id="specThemeDesc">
+                    Andhra craft, human, editorial. Rooted in regional heritage.
+                  </p>
+                  <div class="spec-swatches" id="specSwatches"></div>
+                  <div class="spec-meta-row">
+                    <span>Mark: <strong>Geometric ‘S’ (7 facets)</strong></span>
+                    <span>Chrome: <strong>Zero-clutter minimalist</strong></span>
+                    <span>Legibility: <strong>16px – 64px verified</strong></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="stage-caption">
+            Interactive preview — click the tabs, try the <strong>Distilled</strong> button, or switch palettes above to see the browser transform live.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- What SĀRA Is / Browser Principles -->
+    <section class="section principles">
+      <div class="container">
+        <div class="section-intro">
+          <span class="section-kicker">Built for the browser</span>
+          <h2 class="section-title">A standalone browser, not another layer of noise.</h2>
+          <p class="section-lead">
+            SĀRA is built from the ground up as a dedicated web browser — uniting reading-first ergonomics, sharp typographic restraint, and a distinct regional soul.
+          </p>
+        </div>
+
+        <div class="principles-grid">
+          <article class="principle">
+            <span class="principle-num">01</span>
+            <h3>Distilled browsing</h3>
+            <p>A distraction-free tab bar, clean address field, and instant reader engine that turns sprawling web pages into calm editorial columns.</p>
+          </article>
+
+          <article class="principle">
+            <span class="principle-num">02</span>
+            <h3>Zero clutter chrome</h3>
+            <p>No bloated sidebars, shopping feeds, or aggressive prompts. Every pixel in the browser frame exists to get out of the way of the page you opened.</p>
+          </article>
+
+          <article class="principle">
+            <span class="principle-num">03</span>
+            <h3>Four purposeful moods</h3>
+            <p>Switch seamlessly between warm heritage paper, crisp editorial neutral, energetic chilli accent, or razor-sharp monochrome night reading mode.</p>
+          </article>
+
+          <article class="principle">
+            <span class="principle-num">04</span>
+            <h3>Unmistakable at 16px</h3>
+            <p>Engineered around a monolithic faceted tangram silhouette so your browser icon stays instantly recognizable on tabs, bookmarks, and docks.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Palette Exploration Section (All 4 Official Palettes) -->
+    <section class="section themes-section" id="themes">
+      <div class="container">
+        <div class="section-intro row-intro">
+          <div>
+            <span class="section-kicker">Palette exploration</span>
+            <h2 class="section-title">Four themes for the SĀRA browser.</h2>
+            <p class="section-lead">
+              Select any palette below to apply it across this site and the live browser preview above.
+            </p>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="openStudyModal">View original study sheet</button>
+        </div>
+
+        <div class="palette-grid">
+          <!-- Card 1: Heritage -->
+          <button type="button" class="palette-card is-active" data-set-theme="heritage" data-card-theme="heritage">
+            <div class="pc-head">
+              <span class="pc-title">1. Rooted &amp; Warm</span>
+              <span class="pc-sub">Heritage</span>
+            </div>
+            <div class="pc-preview" style="background:#FFF8EC; color:#2B1B12; border-color:rgba(43,27,18,0.14);">
+              <svg viewBox="0 0 1000 1000" class="pc-mark" aria-hidden="true">
+                <circle cx="500" cy="500" r="490" fill="#2B1B12"/>
+                <g transform="translate(17,4.5)" stroke="#2B1B12" stroke-width="14" stroke-linejoin="round">
+                  <polygon points="392,190 810,190 602,494" fill="#FFF8EC"/>
+                  <polygon points="392,190 484,324 274,628 182,496" fill="#B84A32"/>
+                  <polygon points="484,324 602,494 693,627 452,627 363,495" fill="#9E3C27"/>
+                  <polygon points="696,363 602,495 786,495" fill="#D9A441"/>
+                  <polygon points="602,495 786,495 693,627" fill="#B84A32"/>
+                  <polygon points="363,495 156,801 570,801" fill="#FFF8EC"/>
+                  <polygon points="452,627 693,627 570,801" fill="#B84A32"/>
+                </g>
+              </svg>
+              <div class="pc-wordmark">
+                <strong>SĀRA</strong>
+                <span lang="te">సార</span>
+                <small>The Web, Distilled.</small>
+              </div>
+            </div>
+            <div class="pc-swatches">
+              <span><i style="background:#FFF8EC;border:1px solid #d8cebe;"></i>#FFF8EC</span>
+              <span><i style="background:#2B1B12;"></i>#2B1B12</span>
+              <span><i style="background:#B84A32;"></i>#B84A32</span>
+              <span><i style="background:#D9A441;"></i>#D9A441</span>
+            </div>
+            <p class="pc-note">Andhra craft, human, editorial. Rooted in regional heritage.</p>
+            <span class="pc-active-tag">Active theme</span>
+          </button>
+
+          <!-- Card 2: Modern Energetic -->
+          <button type="button" class="palette-card" data-set-theme="energetic" data-card-theme="energetic">
+            <div class="pc-head">
+              <span class="pc-title">2. Modern Energetic</span>
+              <span class="pc-sub">Single Drop</span>
+            </div>
+            <div class="pc-preview" style="background:#FFFDF7; color:#1B1B1B; border-color:rgba(27,27,27,0.14);">
+              <svg viewBox="0 0 1000 1000" class="pc-mark" aria-hidden="true">
+                <circle cx="500" cy="500" r="490" fill="#1B1B1B"/>
+                <g transform="translate(17,4.5)" stroke="#1B1B1B" stroke-width="14" stroke-linejoin="round">
+                  <polygon points="392,190 810,190 602,494" fill="#E4572E"/>
+                  <polygon points="392,190 484,324 274,628 182,496" fill="#D24520"/>
+                  <polygon points="484,324 602,494 693,627 452,627 363,495" fill="#E4572E"/>
+                  <polygon points="696,363 602,495 786,495" fill="#EE7248"/>
+                  <polygon points="602,495 786,495 693,627" fill="#F2C14E"/>
+                  <polygon points="363,495 156,801 570,801" fill="#E4572E"/>
+                  <polygon points="452,627 693,627 570,801" fill="#C93E1B"/>
+                </g>
+              </svg>
+              <div class="pc-wordmark">
+                <strong>SĀRA</strong>
+                <span lang="te">సార</span>
+                <small>The Web, Distilled.</small>
+              </div>
+            </div>
+            <div class="pc-swatches">
+              <span><i style="background:#FFFDF7;border:1px solid #d8d8d0;"></i>#FFFDF7</span>
+              <span><i style="background:#1B1B1B;"></i>#1B1B1B</span>
+              <span><i style="background:#E4572E;"></i>#E4572E</span>
+              <span><i style="background:#F2C14E;"></i>#F2C14E</span>
+            </div>
+            <p class="pc-note">3+1 minimalist approach: monolithic structure with a single fiery Chilli accent.</p>
+            <span class="pc-active-tag">Apply theme</span>
+          </button>
+
+          <!-- Card 3: Calm Premium -->
+          <button type="button" class="palette-card" data-set-theme="calm" data-card-theme="calm">
+            <div class="pc-head">
+              <span class="pc-title">3. Calm Premium</span>
+              <span class="pc-sub">Editorial</span>
+            </div>
+            <div class="pc-preview" style="background:#F8F9FA; color:#182230; border-color:rgba(24,34,48,0.14);">
+              <svg viewBox="0 0 1000 1000" class="pc-mark" aria-hidden="true">
+                <circle cx="500" cy="500" r="490" fill="#182230"/>
+                <g transform="translate(17,4.5)" stroke="#182230" stroke-width="14" stroke-linejoin="round">
+                  <polygon points="392,190 810,190 602,494" fill="#C6923A"/>
+                  <polygon points="392,190 484,324 274,628 182,496" fill="#465D72"/>
+                  <polygon points="484,324 602,494 693,627 452,627 363,495" fill="#5A7285"/>
+                  <polygon points="696,363 602,495 786,495" fill="#32475B"/>
+                  <polygon points="602,495 786,495 693,627" fill="#6B8F71"/>
+                  <polygon points="363,495 156,801 570,801" fill="#C6923A"/>
+                  <polygon points="452,627 693,627 570,801" fill="#465D72"/>
+                </g>
+              </svg>
+              <div class="pc-wordmark">
+                <strong>SĀRA</strong>
+                <span lang="te">సార</span>
+                <small>The Web, Distilled.</small>
+              </div>
+            </div>
+            <div class="pc-swatches">
+              <span><i style="background:#F8F9FA;border:1px solid #d1d6dc;"></i>#F8F9FA</span>
+              <span><i style="background:#182230;"></i>#182230</span>
+              <span><i style="background:#C6923A;"></i>#C6923A</span>
+              <span><i style="background:#6B8F71;"></i>#6B8F71</span>
+            </div>
+            <p class="pc-note">Low-saturation, editorial clarity. Feels like a precision software tool.</p>
+            <span class="pc-active-tag">Apply theme</span>
+          </button>
+
+          <!-- Card 4: Night Mode -->
+          <button type="button" class="palette-card" data-set-theme="night" data-card-theme="night">
+            <div class="pc-head">
+              <span class="pc-title">4. Night Mode</span>
+              <span class="pc-sub">Pure Monochrome</span>
+            </div>
+            <div class="pc-preview" style="background:#141210; color:#F5F2EB; border-color:rgba(245,242,235,0.16);">
+              <svg viewBox="0 0 1000 1000" class="pc-mark" aria-hidden="true">
+                <circle cx="500" cy="500" r="490" fill="#F5F2EB"/>
+                <g transform="translate(17,4.5)" stroke="#F5F2EB" stroke-width="14" stroke-linejoin="round">
+                  <polygon points="392,190 810,190 602,494" fill="#141210"/>
+                  <polygon points="392,190 484,324 274,628 182,496" fill="#141210"/>
+                  <polygon points="484,324 602,494 693,627 452,627 363,495" fill="#141210"/>
+                  <polygon points="696,363 602,495 786,495" fill="#141210"/>
+                  <polygon points="602,495 786,495 693,627" fill="#141210"/>
+                  <polygon points="363,495 156,801 570,801" fill="#141210"/>
+                  <polygon points="452,627 693,627 570,801" fill="#141210"/>
+                </g>
+              </svg>
+              <div class="pc-wordmark">
+                <strong>SĀRA</strong>
+                <span lang="te">సార</span>
+                <small>The Web, Distilled.</small>
+              </div>
+            </div>
+            <div class="pc-swatches">
+              <span><i style="background:#141210;border:1px solid #3c3732;"></i>#141210</span>
+              <span><i style="background:#F5F2EB;border:1px solid #cfc9bc;"></i>#F5F2EB</span>
+              <span><i style="background:#C23B2A;"></i>#C23B2A</span>
+            </div>
+            <p class="pc-note">Ultimate distillation: zero clutter, razor-sharp contrast on dark reading mode.</p>
+            <span class="pc-active-tag">Apply theme</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand Identity Evolution & Favicon Legibility -->
+    <section class="section identity-section" id="identity">
+      <div class="container">
+        <div class="section-intro">
+          <span class="section-kicker">Mark comparison</span>
+          <h2 class="section-title">From woven craft to a razor-sharp browser mark.</h2>
+          <p class="section-lead">
+            A browser icon lives at 16 pixels inside crowded tab strips. Transitioning from the four-link weave to the monolithic tangram ‘S’ preserves geometric heritage while gaining instant legibility.
+          </p>
+        </div>
+
+        <div class="comparison-grid">
+          <div class="comparison-card old-mark-card">
+            <span class="comp-tag">Previous Study</span>
+            <div class="comp-visual comp-visual-light">
+              <img src="assets/original-woven-mark.png" alt="Original four-link woven SĀRA mark" class="old-woven-img" />
+            </div>
+            <h3>Original Woven Mark</h3>
+            <p>Four links, four colors • High complexity at small scales • Traditional Andhra weave.</p>
+          </div>
+
+          <div class="comparison-arrow" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+              <path d="M5 14h18M17 8l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="comparison-card new-mark-card">
+            <span class="comp-tag comp-tag-accent">Selected Browser Mark</span>
+            <div class="comp-visual">
+              <img src="assets/sara-mark-512.png" alt="Final monochrome SĀRA geometric S tangram mark" class="final-png-mark" />
+            </div>
+            <h3>New Geometric ‘S’ Mark</h3>
+            <p>Faceted tangram ‘S’ • Monolithic silhouette • High legibility at favicon sizes • Stefan Kanchev influence.</p>
+          </div>
+        </div>
+
+        <!-- Favicon & Tab Scale Proof -->
+        <div class="favicon-strip">
+          <div class="favicon-strip-info">
+            <span class="section-kicker">Favicon &amp; Iconography</span>
+            <h3>Verified from dock launcher to 16px browser tab.</h3>
+          </div>
+          <div class="scale-row" aria-label="SĀRA icon scale comparison">
+            <div class="scale-item">
+              <svg class="sara-mark-svg" width="64" height="64" viewBox="0 0 1000 1000" aria-hidden="true"><circle class="sara-bg" cx="500" cy="500" r="490" /><g transform="translate(17, 4.5)"><polygon class="sara-facet f-1" points="392,190 810,190 602,494" /><polygon class="sara-facet f-2" points="392,190 484,324 274,628 182,496" /><polygon class="sara-facet f-3" points="484,324 602,494 693,627 452,627 363,495" /><polygon class="sara-facet f-4" points="696,363 602,495 786,495" /><polygon class="sara-facet f-5" points="602,495 786,495 693,627" /><polygon class="sara-facet f-6" points="363,495 156,801 570,801" /><polygon class="sara-facet f-7" points="452,627 693,627 570,801" /></g></svg>
+              <span>64px</span>
+            </div>
+            <div class="scale-item">
+              <svg class="sara-mark-svg" width="48" height="48" viewBox="0 0 1000 1000" aria-hidden="true"><circle class="sara-bg" cx="500" cy="500" r="490" /><g transform="translate(17, 4.5)"><polygon class="sara-facet f-1" points="392,190 810,190 602,494" /><polygon class="sara-facet f-2" points="392,190 484,324 274,628 182,496" /><polygon class="sara-facet f-3" points="484,324 602,494 693,627 452,627 363,495" /><polygon class="sara-facet f-4" points="696,363 602,495 786,495" /><polygon class="sara-facet f-5" points="602,495 786,495 693,627" /><polygon class="sara-facet f-6" points="363,495 156,801 570,801" /><polygon class="sara-facet f-7" points="452,627 693,627 570,801" /></g></svg>
+              <span>48px</span>
+            </div>
+            <div class="scale-item">
+              <svg class="sara-mark-svg" width="32" height="32" viewBox="0 0 1000 1000" aria-hidden="true"><circle class="sara-bg" cx="500" cy="500" r="490" /><g transform="translate(17, 4.5)"><polygon class="sara-facet f-1" points="392,190 810,190 602,494" /><polygon class="sara-facet f-2" points="392,190 484,324 274,628 182,496" /><polygon class="sara-facet f-3" points="484,324 602,494 693,627 452,627 363,495" /><polygon class="sara-facet f-4" points="696,363 602,495 786,495" /><polygon class="sara-facet f-5" points="602,495 786,495 693,627" /><polygon class="sara-facet f-6" points="363,495 156,801 570,801" /><polygon class="sara-facet f-7" points="452,627 693,627 570,801" /></g></svg>
+              <span>32px</span>
+            </div>
+            <div class="scale-item">
+              <svg class="sara-mark-svg" width="16" height="16" viewBox="0 0 1000 1000" aria-hidden="true"><circle class="sara-bg" cx="500" cy="500" r="490" /><g transform="translate(17, 4.5)"><polygon class="sara-facet f-1" points="392,190 810,190 602,494" /><polygon class="sara-facet f-2" points="392,190 484,324 274,628 182,496" /><polygon class="sara-facet f-3" points="484,324 602,494 693,627 452,627 363,495" /><polygon class="sara-facet f-4" points="696,363 602,495 786,495" /><polygon class="sara-facet f-5" points="602,495 786,495 693,627" /><polygon class="sara-facet f-6" points="363,495 156,801 570,801" /><polygon class="sara-facet f-7" points="452,627 693,627 570,801" /></g></svg>
+              <span>16px</span>
+            </div>
+          </div>
+
+          <div class="mini-tabstrip" aria-label="Sample 16px browser tab bar">
+            <div class="mini-tab mini-tab-active">
+              <svg class="sara-mark-svg" width="16" height="16" viewBox="0 0 1000 1000" aria-hidden="true"><circle class="sara-bg" cx="500" cy="500" r="490" /><g transform="translate(17, 4.5)"><polygon class="sara-facet f-1" points="392,190 810,190 602,494" /><polygon class="sara-facet f-2" points="392,190 484,324 274,628 182,496" /><polygon class="sara-facet f-3" points="484,324 602,494 693,627 452,627 363,495" /><polygon class="sara-facet f-4" points="696,363 602,495 786,495" /><polygon class="sara-facet f-5" points="602,495 786,495 693,627" /><polygon class="sara-facet f-6" points="363,495 156,801 570,801" /><polygon class="sara-facet f-7" points="452,627 693,627 570,801" /></g></svg>
+              <span>SĀRA — Browser</span>
+            </div>
+            <div class="mini-tab">
+              <span class="generic-ico"></span>
+              <span>Reading List</span>
+            </div>
+            <div class="mini-tab">
+              <span class="generic-ico generic-ico-2"></span>
+              <span>Documentation</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Early Access / Platform Availability -->
+    <section class="section access-section" id="early-access">
+      <div class="container">
+        <div class="access-panel">
+          <div class="access-copy">
+            <span class="section-kicker">Early preview</span>
+            <h2>Ready for a quieter browser?</h2>
+            <p>
+              SĀRA is currently in active development. Leave your email to hear when the first desktop preview builds are ready to download.
+            </p>
+            <div class="platform-row" aria-label="Planned browser platforms">
+              <span class="platform-badge">macOS</span>
+              <span class="platform-badge">Windows</span>
+              <span class="platform-badge">Linux</span>
+              <span class="platform-badge platform-soon">Mobile · Later</span>
+            </div>
+          </div>
+
+          <form class="waitlist-form" id="waitlistForm">
+            <label class="field-label" for="waitlistEmail">Email address</label>
+            <input type="email" id="waitlistEmail" placeholder="you@example.com" required />
+
+            <label class="field-label" for="waitlistPlatform">Preferred platform</label>
+            <select id="waitlistPlatform">
+              <option value="macOS">macOS (Apple Silicon / Intel)</option>
+              <option value="Windows">Windows 11</option>
+              <option value="Linux">Linux</option>
+            </select>
+
+            <button type="submit" class="btn btn-primary btn-full">Notify me at launch</button>
+            <p class="form-note" id="waitlistFeedback" aria-live="polite">
+              Local preview form — no data is sent to a remote server yet.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <svg class="sara-mark-svg nav-mark" viewBox="0 0 1000 1000" aria-hidden="true">
+          <circle class="sara-bg" cx="500" cy="500" r="490" /><g transform="translate(17, 4.5)"><polygon class="sara-facet f-1" points="392,190 810,190 602,494" /><polygon class="sara-facet f-2" points="392,190 484,324 274,628 182,496" /><polygon class="sara-facet f-3" points="484,324 602,494 693,627 452,627 363,495" /><polygon class="sara-facet f-4" points="696,363 602,495 786,495" /><polygon class="sara-facet f-5" points="602,495 786,495 693,627" /><polygon class="sara-facet f-6" points="363,495 156,801 570,801" /><polygon class="sara-facet f-7" points="452,627 693,627 570,801" /></g>
+        </svg>
+        <div>
+          <strong>SĀRA · <span lang="te">సార</span></strong>
+          <p>The Web, Distilled. Official overview page for the SĀRA web browser.</p>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="#browser">Browser</a>
+        <a href="#themes">Palettes</a>
+        <a href="#identity">Identity</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Original Brand Study Modal -->
+  <div class="study-modal" id="studyModal" role="dialog" aria-modal="true" aria-labelledby="studyModalTitle" hidden>
+    <div class="study-modal-backdrop" data-close-modal></div>
+    <div class="study-modal-content">
+      <div class="study-modal-head">
+        <h3 id="studyModalTitle">SĀRA — Brand Identity Evolution &amp; Palette Study</h3>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close study sheet">✕</button>
+      </div>
+      <img src="assets/sara-brand-study.jpg" alt="SĀRA Brand Identity Evolution and Palette Study" />
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

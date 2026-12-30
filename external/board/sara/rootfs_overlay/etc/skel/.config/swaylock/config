@@ -1,0 +1,27 @@
+# SaraOS Lock Screen (macOS Dark Mode Style)
+daemonize
+ignore-empty-password
+show-failed-attempts
+image=/usr/share/backgrounds/sara-default.png
+scaling=fill
+
+color=141418
+indicator-radius=96
+indicator-thickness=7
+ring-color=ffffff66
+key-hl-color=0a84ffff
+line-color=00000000
+inside-color=1c1c1ecc
+separator-color=00000000
+text-color=f5f5f7ff
+
+ring-ver-color=0a84ffff
+inside-ver-color=1c1c1edd
+text-ver-color=f5f5f7ff
+
+ring-wrong-color=ff453aff
+inside-wrong-color=2c1618dd
+text-wrong-color=ff6961ff
+
+ring-clear-color=ffd60aff
+inside-clear-color=1c1c1edd

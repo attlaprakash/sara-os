@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Sara Browser
+GenericName=Web Browser
+Comment=SĀRA (సార) — The Web, Distilled
+Exec=sara-browser %u
+Icon=/usr/share/icons/sara-dock/sara-browser.png
+Terminal=false
+Type=Application
+Categories=Network;WebBrowser;
+MimeType=text/html;x-scheme-handler/http;x-scheme-handler/https;
+StartupWMClass=sara-browser

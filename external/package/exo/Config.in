@@ -1,0 +1,14 @@
+config BR2_PACKAGE_EXO
+	bool "exo"
+	depends on BR2_USE_MMU
+	depends on BR2_USE_WCHAR
+	depends on !BR2_STATIC_LIBS
+	depends on BR2_TOOLCHAIN_HAS_THREADS
+	depends on BR2_PACKAGE_LIBGTK3
+	select BR2_PACKAGE_LIBGLIB2
+	select BR2_PACKAGE_LIBXFCE4UTIL
+	select BR2_PACKAGE_LIBXFCE4UI
+	help
+	  Extension library for Xfce 4.20 (required by Thunar).
+
+	  https://gitlab.xfce.org/xfce/exo
