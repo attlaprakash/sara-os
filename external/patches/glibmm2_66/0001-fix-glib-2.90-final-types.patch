@@ -1,0 +1,30 @@
+From: SaraOS Buildroot Patch
+Subject: [PATCH] giomm: Guard GDBusActionGroupClass and GEmblemClass for GLib >= 2.89.1
+
+GLib 2.89.1+/2.90.x declares GDBusActionGroup and GEmblem with G_DECLARE_FINAL_TYPE,
+which already defines GDBusActionGroupClass and GEmblemClass.
+---
+--- a/untracked/gio/giomm/dbusactiongroup.h
++++ b/untracked/gio/giomm/dbusactiongroup.h
+@@ -29,7 +29,9 @@
+ 
+ #ifndef DOXYGEN_SHOULD_SKIP_THIS
+ using GDBusActionGroup = struct _GDBusActionGroup;
++#if !GLIB_CHECK_VERSION(2,89,1)
+ using GDBusActionGroupClass = struct _GDBusActionGroupClass;
++#endif
+ #endif /* DOXYGEN_SHOULD_SKIP_THIS */
+ 
+ 
+--- a/untracked/gio/giomm/emblem.h
++++ b/untracked/gio/giomm/emblem.h
+@@ -28,7 +28,9 @@
+ 
+ #ifndef DOXYGEN_SHOULD_SKIP_THIS
+ using GEmblem = struct _GEmblem;
++#if !GLIB_CHECK_VERSION(2,89,1)
+ using GEmblemClass = struct _GEmblemClass;
++#endif
+ #endif /* DOXYGEN_SHOULD_SKIP_THIS */
+ 
+ 

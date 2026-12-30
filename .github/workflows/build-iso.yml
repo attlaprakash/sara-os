@@ -40,8 +40,9 @@ jobs:
             libelf-dev libncurses-dev libssl-dev patch perl python3 \
             rsync sed tar unzip wget xz-utils xorriso dosfstools mtools zstd
 
-      - name: Cache Buildroot downloads
-        uses: actions/cache@v6
+      - name: Restore Buildroot downloads cache
+        id: cache-dl
+        uses: actions/cache/restore@v6
         with:
           path: dl
           key: buildroot-dl-${{ github.event.inputs.buildroot_version || '2026.11' }}-${{ hashFiles('external/configs/**', 'external/package/**/*.mk') }}
@@ -49,11 +50,12 @@ jobs:
             buildroot-dl-${{ github.event.inputs.buildroot_version || '2026.11' }}-
             buildroot-dl-
 
-      - name: Cache Buildroot ccache
-        uses: actions/cache@v6
+      - name: Restore Buildroot ccache
+        id: cache-ccache
+        uses: actions/cache/restore@v6
         with:
           path: ~/.buildroot-ccache
-          key: buildroot-ccache-${{ github.event.inputs.buildroot_version || '2026.11' }}-${{ hashFiles('external/configs/**') }}
+          key: buildroot-ccache-${{ github.event.inputs.buildroot_version || '2026.11' }}-${{ hashFiles('external/configs/**', 'external/patches/**') }}
           restore-keys: |
             buildroot-ccache-${{ github.event.inputs.buildroot_version || '2026.11' }}-
 
@@ -63,6 +65,20 @@ jobs:
         run: |
           chmod +x scripts/build.sh
           ./scripts/build.sh
+
+      - name: Save Buildroot downloads cache
+        if: always() && steps.cache-dl.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: dl
+          key: buildroot-dl-${{ github.event.inputs.buildroot_version || '2026.11' }}-${{ hashFiles('external/configs/**', 'external/package/**/*.mk') }}
+
+      - name: Save Buildroot ccache
+        if: always()
+        uses: actions/cache/save@v6
+        with:
+          path: ~/.buildroot-ccache
+          key: buildroot-ccache-${{ github.event.inputs.buildroot_version || '2026.11' }}-${{ github.run_id }}
 
       - name: Upload ISO artifact
         uses: actions/upload-artifact@v7
