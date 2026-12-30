@@ -1,16 +1,22 @@
 From: SaraOS Buildroot Patch
-Subject: [PATCH] giomm: Guard GDBusActionGroupClass and GEmblemClass for GLib >= 2.89.1
+Subject: [PATCH] giomm: Include <gio/gio.h> and guard final type Class aliases for GLib >= 2.89.1
 
 GLib 2.89.1+/2.90.x declares GDBusActionGroup and GEmblem with G_DECLARE_FINAL_TYPE,
-which already defines GDBusActionGroupClass and GEmblemClass.
+which already defines GDBusActionGroupClass and GEmblemClass. Include <gio/gio.h>
+(matching upstream glibmm 2.66.10) so both types are always visible.
 ---
 --- a/untracked/gio/giomm/dbusactiongroup.h
 +++ b/untracked/gio/giomm/dbusactiongroup.h
-@@ -29,7 +29,9 @@
+@@ -25,11 +25,14 @@
+ #include <glibmm/object.h>
+ #include <giomm/actiongroup.h>
+ #include <giomm/remoteactiongroup.h>
++#include <gio/gio.h>
+ 
  
  #ifndef DOXYGEN_SHOULD_SKIP_THIS
- using GDBusActionGroup = struct _GDBusActionGroup;
 +#if !GLIB_CHECK_VERSION(2,89,1)
+ using GDBusActionGroup = struct _GDBusActionGroup;
  using GDBusActionGroupClass = struct _GDBusActionGroupClass;
 +#endif
  #endif /* DOXYGEN_SHOULD_SKIP_THIS */
@@ -18,11 +24,16 @@ which already defines GDBusActionGroupClass and GEmblemClass.
  
 --- a/untracked/gio/giomm/emblem.h
 +++ b/untracked/gio/giomm/emblem.h
-@@ -28,7 +28,9 @@
+@@ -24,11 +24,14 @@
+ 
+ #include <glibmm/object.h>
+ #include <giomm/icon.h>
++#include <gio/gio.h>
+ 
  
  #ifndef DOXYGEN_SHOULD_SKIP_THIS
- using GEmblem = struct _GEmblem;
 +#if !GLIB_CHECK_VERSION(2,89,1)
+ using GEmblem = struct _GEmblem;
  using GEmblemClass = struct _GEmblemClass;
 +#endif
  #endif /* DOXYGEN_SHOULD_SKIP_THIS */
