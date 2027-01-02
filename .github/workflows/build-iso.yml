@@ -21,16 +21,18 @@ concurrency:
 jobs:
   build-iso:
     runs-on: ubuntu-24.04
-    timeout-minutes: 240
+    timeout-minutes: 360  # Max 6 hours on GitHub-hosted runners
 
     steps:
       - name: Maximize free runner disk space
         run: |
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo mkdir -p /mnt/buildroot-output /mnt/buildroot-ccache
+          sudo chown -R $USER:$USER /mnt/buildroot-output /mnt/buildroot-ccache
           df -h
 
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
 
       - name: Install Buildroot host dependencies
         run: |
@@ -38,11 +40,11 @@ jobs:
           sudo apt-get install -y --no-install-recommends \
             bc build-essential bzip2 cpio curl file git gzip \
             libelf-dev libncurses-dev libssl-dev patch perl python3 \
-            rsync sed tar unzip wget xz-utils xorriso dosfstools mtools zstd
+            rsync sed tar unzip wget xz-utils xorriso dosfstools mtools zstd ccache
 
       - name: Restore Buildroot downloads cache
         id: cache-dl
-        uses: actions/cache/restore@v6
+        uses: actions/cache/restore@v4
         with:
           path: dl
           key: buildroot-dl-${{ github.event.inputs.buildroot_version || '2026.11' }}-${{ hashFiles('external/configs/**', 'external/package/**/*.mk') }}
@@ -52,39 +54,56 @@ jobs:
 
       - name: Restore Buildroot ccache
         id: cache-ccache
-        uses: actions/cache/restore@v6
+        uses: actions/cache/restore@v4
         with:
-          path: ~/.buildroot-ccache
-          key: buildroot-ccache-${{ github.event.inputs.buildroot_version || '2026.11' }}-${{ hashFiles('external/configs/**', 'external/patches/**') }}
+          path: /mnt/buildroot-ccache
+          key: buildroot-ccache-${{ github.event.inputs.buildroot_version || '2026.11' }}-${{ github.run_id }}
           restore-keys: |
             buildroot-ccache-${{ github.event.inputs.buildroot_version || '2026.11' }}-
+
+      - name: Link ccache and output to /mnt
+        run: |
+          ln -sfn /mnt/buildroot-ccache ~/.buildroot-ccache
+          ln -sfn /mnt/buildroot-output output
 
       - name: Build bootable hybrid ISO
         env:
           BR_VERSION: ${{ github.event.inputs.buildroot_version || '2026.11' }}
+          BR2_CCACHE_DIR: /mnt/buildroot-ccache
         run: |
           chmod +x scripts/build.sh
           ./scripts/build.sh
 
+      - name: Prepare caches (prevent tar failure)
+        if: always()
+        run: |
+          # Remove incomplete/temp files left behind if build timed out
+          find dl -name "*.tmp" -delete 2>/dev/null || true
+          find /mnt/buildroot-ccache -name "*.tmp*" -delete 2>/dev/null || true
+          # Cap ccache at 3.5GB so tar has plenty of free disk space
+          CCACHE_DIR=/mnt/buildroot-ccache ccache -M 3.5G
+          CCACHE_DIR=/mnt/buildroot-ccache ccache -c
+          df -h
+
       - name: Save Buildroot downloads cache
         if: always() && steps.cache-dl.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v6
+        uses: actions/cache/save@v4
         with:
           path: dl
           key: buildroot-dl-${{ github.event.inputs.buildroot_version || '2026.11' }}-${{ hashFiles('external/configs/**', 'external/package/**/*.mk') }}
 
       - name: Save Buildroot ccache
         if: always()
-        uses: actions/cache/save@v6
+        uses: actions/cache/save@v4
         with:
-          path: ~/.buildroot-ccache
+          path: /mnt/buildroot-ccache
           key: buildroot-ccache-${{ github.event.inputs.buildroot_version || '2026.11' }}-${{ github.run_id }}
 
       - name: Upload ISO artifact
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v4
         with:
           name: sara-os-x86_64-iso
           path: |
-            output/images/sara-os-x86_64.iso
-            output/images/sara-os-x86_64.iso.sha256
+            /mnt/buildroot-output/images/sara-os-x86_64.iso
+            /mnt/buildroot-output/images/sara-os-x86_64.iso.sha256
           retention-days: 14
